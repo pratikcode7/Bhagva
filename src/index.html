@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0908'/%3E%3Cpath d='M7 4v25' stroke='%23c9a45c' stroke-width='2.5'/%3E%3Cpath d='M8 5l19 3-8 5 8 5-19 3z' fill='%23ff9933'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ------------------------------------------------------------------ tokens */
 :root{
@@ -181,6 +181,15 @@ html:not(.motion) .hero .snap{z-index:-1}
   clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
   transition:opacity .2s ease .42s,clip-path .8s var(--out) .42s,transform .8s var(--out) .42s;
 }
+/* the 3D chapters: the glass is drawn in 3D and the words are laid onto it */
+#spine{display:none}
+.spine #spine{display:block;position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.spine .card{left:0;top:0;bottom:auto;transform-origin:0 0;width:min(33rem,calc(100% - 2*var(--gutter)));padding:var(--s-6) var(--s-6) var(--s-5)}
+.spine .card,.spine .chap.on .card{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;clip-path:none;transition:none;border:0;opacity:var(--show,0)}
+.spine .card{visibility:hidden;transform:none;display:flex;flex-direction:column;justify-content:center}
+.spine .year{font-size:clamp(4.5rem,11.5vw,10.5rem)}
+.spine .chap.on .card{visibility:visible}
+.spine .card::before,.spine .card::after{display:none}
 .motion .card__line{transform:scaleX(0);transform-origin:left}
 .motion .chap.on .card__line{transform:none;transition:transform .7s var(--out) .7s}
 .motion .w{opacity:var(--o,.28)}
@@ -361,6 +370,8 @@ dialog .x{position:absolute;top:var(--s-5);right:var(--s-6)}
   .card{padding:var(--s-4) var(--s-5) var(--s-5);--cut:20px}
   .card h3{margin:var(--s-1) 0 var(--s-2)}
   .card__line{margin-bottom:var(--s-3)}
+  .spine .year{font-size:3.25rem}
+  .spine .card{width:calc(100% - 2*var(--s-4));padding:var(--s-5) var(--s-5) var(--s-4)}
   .sec{padding-block:var(--s-9) var(--s-8)}
   .map{aspect-ratio:1/1.06}
   .pin span{font-size:var(--fs-1);left:30px;padding:4px 6px 0}
@@ -409,6 +420,7 @@ dialog .x{position:absolute;top:var(--s-5);right:var(--s-6)}
   <div class="saga" id="top">
     <div class="stage" id="stage">
       <canvas id="world" aria-hidden="true"></canvas>
+      <canvas id="spine" aria-hidden="true"></canvas>
 
       <header class="hero" id="hero">
         <canvas class="snap" data-scene="0" aria-hidden="true"></canvas>
@@ -588,7 +600,7 @@ dialog .x{position:absolute;top:var(--s-5);right:var(--s-6)}
 <div id="intro" class="cover">
   <canvas id="introC" aria-hidden="true"></canvas>
   <img id="imgDark" src="%%dark.webp%%" alt="" hidden>
-  <img id="imgSword" src="%%sword.webp%%" alt="" hidden>
+  <img id="imgSword" src="%%sword.webp%%" alt="" hidden><img id="imgFace" src="%%face.webp%%" alt="" hidden>
   <div class="intro__btns"><button id="withSound" type="button" hidden>Play with sound</button><button id="skip" type="button">Skip intro</button></div>
   <audio id="music" src="%%intro.mp3%%" preload="auto"></audio>
 </div>

@@ -186,6 +186,14 @@ function makeWorld(canvas, imgs) {
       gl.uniform1f(u.uHero, st.hero); gl.uniform1f(u.uFig, st.fig);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
+    /* a picture of one scene, used inside the 3D panels */
+    shot(i, w, h) {
+      const keep = { ...st }, l = last;
+      Object.assign(st, { a: i, b: i, s: 1, hero: 1, fig: 1, dolly: 0, mx: 0, my: 0 });
+      last = 0; this.draw(4, w, h, 1); Object.assign(st, keep); last = l;
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(canvas, 0, 0, w, h);
+      return c;
+    },
     /* one still picture, used when motion is turned off */
     still(i, target) {
       const r = target.getBoundingClientRect(), k = Math.min(devicePixelRatio, 1.5);

@@ -22,10 +22,11 @@ const SEATS = [
 ];
 
 /* ------------------------------------------------------------------ set up */
-const imgs = { portrait: $('#imgPortrait'), horse: $('#imgHorse'), dark: $('#imgDark'), sword: $('#imgSword') };
+const imgs = { portrait: $('#imgPortrait'), horse: $('#imgHorse'), dark: $('#imgDark'), sword: $('#imgSword'), face: $('#imgFace') };
 const stage = $('#stage'), hero = $('#hero'), heroTxt = $('#heroTxt'), saga = $('#top'), intro = $('#intro');
 const cards = $$('.chap'), cells = $$('#meter i');
-let world = null, opening = null, motion = false, introOn = false;
+const spineC = $('#spine');
+let world = null, spine = null, opening = null, motion = false, introOn = false;
 let shown = 0;                  // scene on screen now
 let cut = null;                 // the sword cut in progress
 let heroIn = 0, figIn = 1, doneCount = 0, sy = scrollY, vh = 1;
@@ -54,7 +55,7 @@ const words = cards.map((c) => {
 /* ------------------------------------------------------- scroll positions */
 const HERO_HOLD = .6, CH = 1.5;
 const sagaTop = () => saga.getBoundingClientRect().top + scrollY;
-const chapterY = (n) => sagaTop() + (HERO_HOLD + (n - 1) * CH + .06) * vh;
+const chapterY = (n) => sagaTop() + (HERO_HOLD + (n - 1) * CH + (spine ? CH * .5 : .06)) * vh;
 
 function sceneFor(y) {
   const s = (y - saga.offsetTop) / vh;
@@ -74,6 +75,16 @@ function setScene(n, instant) {
   dots.forEach((d, i) => (i + 1 === n ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current')));
   markNav();
   if (!world) return;
+  if (spine) {
+    const was = from > 0, now = n > 0;
+    if (instant) { cut = null; Object.assign(world.st, { a: 0, b: 0, s: 1 }); Object.assign(spine.st, { s: 1, dir: 1, pulse: 0 }); spineC.style.visibility = now ? 'visible' : 'hidden'; return; }
+    if (was === now) { if (now && n !== from) { spine.st.pulse = 1; sound.play('whoosh'); } return; }
+    const ang = .62;
+    cut = { from, to: n, t: 0 };
+    Object.assign(world.st, { a: 0, b: now ? 1 : 0, s: 0, ang }); Object.assign(spine.st, { s: 0, dir: now ? 1 : -1, ang });
+    spineC.style.visibility = 'visible'; sound.play('slash');
+    return;
+  }
   if (instant) { cut = null; Object.assign(world.st, { a: n, b: n, s: 1 }); return; }
   cut = { from, to: n, t: 0 };
   Object.assign(world.st, { a: from, b: n, s: 0, ang: (n % 2 ? .62 : -.62) + (n % 3) * .16 });
@@ -110,20 +121,56 @@ function loop(now) {
   cells.forEach((c, i) => { if (i >= doneCount) c.style.setProperty('--p', i + 1 === want.n ? clamp(want.p / .72).toFixed(3) : 0); });
 
   if (shown > 0 && near.n === shown) {
-    const list = words[shown - 1], head = ramp(near.p, .04, .5) * (list.length + 7);
+    const list = words[shown - 1], head = (spine ? ramp(near.p, .22, .46) : ramp(near.p, .04, .5)) * (list.length + 7);
     list.forEach((w, i) => w.style.setProperty('--o', (.28 + .72 * clamp((head - i) / 6)).toFixed(2)));
   }
   if (cut) {
     cut.t += dt / 1.0;
     world.st.s = Math.min(1, cut.t);
-    if (cut.t >= 1) { cut = null; world.st.a = world.st.b; world.st.s = 1; }
+    if (spine) spine.st.s = world.st.s;
+    if (cut.t >= 1) { cut = null; world.st.a = world.st.b; world.st.s = 1; if (spine) { Object.assign(world.st, { a: 0, b: 0 }); if (!shown) spineC.style.visibility = 'hidden'; } }
   }
   figIn += (1 - figIn) * (1 - Math.exp(-dt * 3));
   heroIn += ((introOn && !intro.classList.contains('burn') ? 0 : 1) - heroIn) * (1 - Math.exp(-dt * 2.4));
   pointer.x += (pointer.tx - pointer.x) * (1 - Math.exp(-dt * 4)); pointer.y += (pointer.ty - pointer.y) * (1 - Math.exp(-dt * 4));
   const dolly = near.n === shown ? near.p : (near.n > shown ? 1 : 0);
   Object.assign(world.st, { mx: pointer.x, my: pointer.y, hero: heroIn, fig: figIn, dolly: world.st.dolly + (dolly - world.st.dolly) * (1 - Math.exp(-dt * 5)) });
-  world.draw(t, stage.clientWidth, stage.clientHeight, devicePixelRatio || 1);
+  const w = stage.clientWidth, h = stage.clientHeight, dpr = devicePixelRatio || 1;
+  if (spine) {
+    /* paint the panel pictures one at a time, so nothing stutters */
+    if (!cut && shots.length && ++shotWait > 4) { const i = shots.shift(); shotWait = 0; spine.setArt(i, world.shot(i + 1, 960, 600)); }
+    if (shown > 0 || cut) deep(t, dt, w, h, dpr);
+    if (shown > 0 && !cut) return;
+  }
+  world.draw(t, w, h, dpr);
+}
+
+/* ------------------------------------------------------- the 3D chapters */
+const shots = [0, 1, 2, 3, 4, 5, 6, 7];
+let shotWait = 0, lastC = 0;
+function deep(t, dt, w, h, dpr) {
+  const st = spine.st, raw = clamp(((sy - saga.offsetTop) / vh - HERO_HOLD) / CH - .5, -.5, CHAPTERS - .5), at = clamp(Math.round(raw), 0, 7), u = raw - at;
+  /* the scroll slows a little when a panel faces you, then swings on */
+  st.c = at + Math.sign(u) * .5 * Math.min(1, Math.abs(u) * 2) ** 2;
+  const v = Math.min(1, Math.abs(st.c - lastC) / dt * .42); lastC = st.c;
+  st.vel += (v - st.vel) * (1 - Math.exp(-dt * (v > st.vel ? 10 : 3.2))); st.pulse *= Math.exp(-dt * 2.3);
+  st.mx = pointer.x; st.my = pointer.y;
+  spine.draw(t, w, h, dpr);
+  const k = spine.corners;
+  cards.forEach((c, i) => {
+    const on = k && k.i === i && !cut, el = cardEls[i];
+    el.style.setProperty('--show', on ? ramp(k.f, .35, .95).toFixed(3) : 0);
+    if (on) el.style.transform = onto(st.pw, st.ph, k.pts);
+  });
+}
+const cardEls = $$('.chap .card');
+function fitPanels() {
+  if (!spine) return;
+  cardEls.forEach((c) => { c.style.height = 'auto'; });
+  const w = stage.clientWidth, h = stage.clientHeight, mob = w < 720, pw = cardEls[0].offsetWidth, ph = Math.min(Math.max(...cardEls.map((c) => c.offsetHeight)), h * .72);
+  cardEls.forEach((c) => { c.style.height = ph + 'px'; });
+  const gap = parseFloat(getComputedStyle(root).getPropertyValue('--gut')) || Math.max(16, Math.min(64, w * .04));
+  Object.assign(spine.st, { pw, ph, cx: mob ? w / 2 : Math.max(gap + pw / 2, w * .30), cy: mob ? h - ph / 2 - 18 : h - ph / 2 - Math.max(28, h * .075) });
 }
 
 /* ------------------------------------------------- sparks on click + trail */
@@ -420,7 +467,7 @@ $$('.replay').forEach((b) => b.addEventListener('click', async () => {
 function measure() { vh = stage.clientHeight && motion ? stage.clientHeight : innerHeight; $$('.slant').forEach((s) => s.style.setProperty('--ang', Math.atan2(innerWidth * .06, innerWidth) * 180 / Math.PI + 'deg')); }
 function stills() { if (world && !motion) $$('.snap').forEach((s) => world.still(+s.dataset.scene, s)); }
 let rz;
-addEventListener('resize', () => { measure(); clearTimeout(rz); rz = setTimeout(() => { drawMap(); stills(); }, 160); });
+addEventListener('resize', () => { measure(); fitPanels(); clearTimeout(rz); rz = setTimeout(() => { drawMap(); stills(); }, 160); });
 
 async function start() {
   const deep = location.hash.slice(1);
@@ -433,9 +480,16 @@ async function start() {
   motion = !!world && !reduced.matches;
   if (motion) { try { opening = makeIntro($('#introC'), imgs, { burn() { intro.classList.add('burn'); heroTxt.classList.remove('pre'); world.st.hero = 0; }, done: endIntro }); } catch (err) { console.warn('Intro is off:', err.message); opening = null; } }
   root.classList.toggle('motion', motion);
-  measure(); drawMap();
+  if (motion) {
+    try { if (document.fonts) await Promise.race([document.fonts.load('800 60px Mukta', 'प्र'), wait(1200)]).catch(() => {});
+      spine = makeSpine(spineC, await loadFigure(), imgs.face, sealText()); } catch (err) { console.warn('The 3D figure is off:', err.message); spine = null; }
+    root.classList.toggle('spine', !!spine);
+    if (spine) cards.forEach((c, i) => spine.setTitle(i, titleCard($('h3', c).textContent, `Chapter ${i + 1}`)));
+  }
+  measure(); fitPanels(); drawMap();
   if (motion) {
     for (const n of [0, 1]) world.warm(n);
+    if (spine) { spine.setArt(0, world.shot(1, 960, 600)); shots.shift(); spine.draw(0, stage.clientWidth, stage.clientHeight, 1); }
     world.draw(0, stage.clientWidth, stage.clientHeight, devicePixelRatio || 1);
     requestAnimationFrame(loop);
     /* draw the other scenes ahead of time, when the browser is free */
