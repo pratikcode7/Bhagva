@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" class="intro-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chhatrapati Shivaji Maharaj: The Man Who Built a Swarajya</title>
+<meta name="description" content="The story of Chhatrapati Shivaji Maharaj in eight short chapters you play by scrolling. From Shivneri Fort in 1630 to the crown at Raigad in 1674.">
+<meta name="theme-color" content="#0b0908">
+<meta property="og:title" content="Chhatrapati Shivaji Maharaj: The Man Who Built a Swarajya">
+<meta property="og:description" content="His story in eight short chapters you play by scrolling.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0908'/%3E%3Cpath d='M7 4v25' stroke='%23c9a45c' stroke-width='2.5'/%3E%3Cpath d='M8 5l19 3-8 5 8 5-19 3z' fill='%23ff9933'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------------ tokens */
+:root{
+  --coal-900:#0b0908; --coal-800:#13100e; --coal-700:#1d1815; --coal-600:#2a231e;
+  --ivory:#f5ecdd; --ivory-dim:#d3c8b6;
+  --saffron:#ff9933; --saffron-deep:#e86a10;
+  --gold:#c9a45c; --gold-hi:#ecd397;
+
+  --head:"Teko","Arial Narrow",Impact,sans-serif;
+  --body:"Mukta","Segoe UI",system-ui,sans-serif;
+
+  /* one type scale */
+  --fs-0:.875rem; --fs-1:1rem; --fs-2:1.1875rem; --fs-3:1.5rem;
+  --fs-4:clamp(1.625rem,1.2rem + 1.4vw,2.25rem);
+  --fs-5:clamp(2.25rem,1.5rem + 2.9vw,3.75rem);
+  --fs-6:clamp(3.25rem,2rem + 6vw,7rem);
+  --fs-7:clamp(4.5rem,min(2.2rem + 9.2vw,19vh),10.5rem);
+
+  /* one spacing scale */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem; --s-10:8rem;
+
+  --out:cubic-bezier(.19,1,.22,1);
+  --out-4:cubic-bezier(.165,.84,.44,1);
+  --inout:cubic-bezier(.77,0,.175,1);
+  --cut:22px;
+  --gutter:clamp(1rem,4vw,4rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--coal-900);color:var(--ivory);-webkit-text-size-adjust:100%;scroll-padding-top:104px}
+body{margin:0;font:400 var(--fs-2)/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,blockquote,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+img,canvas,svg{display:block}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:.9;text-transform:uppercase;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+::selection{background:var(--saffron);color:var(--coal-900)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:var(--s-4);top:-80px;z-index:90;background:var(--saffron);color:var(--coal-900);font-weight:700;padding:var(--s-3) var(--s-5)}
+.skip:focus{top:var(--s-4)}
+
+/* ------------------------------------------------------------------- glass */
+.glass{
+  position:relative;
+  background:#1a1410;                               /* solid fallback */
+  border:1px solid rgba(201,164,92,.5);
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+  box-shadow:inset 0 1px 0 rgba(236,211,151,.35),inset 0 0 60px rgba(255,153,51,.06);
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{
+    background:linear-gradient(118deg,rgba(62,30,9,.86) 0%,rgba(22,16,12,.82) 40%,rgba(14,11,9,.84) 100%);
+    -webkit-backdrop-filter:blur(18px) saturate(1.25);
+    backdrop-filter:blur(18px) saturate(1.25);
+  }
+}
+/* gold lines along the two cut corners */
+.glass::before,.glass::after{content:"";position:absolute;width:calc(var(--cut)*1.5);height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-hi));pointer-events:none}
+.glass::before{top:calc(var(--cut)/2 - 2px);right:calc(var(--cut)*-.25 - 1px);transform:rotate(45deg)}
+.glass::after{bottom:calc(var(--cut)/2 - 2px);left:calc(var(--cut)*-.25 - 1px);transform:rotate(45deg)}
+
+/* ----------------------------------------------------------------- buttons */
+.btn{
+  --c:14px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-3);
+  min-height:60px;padding:6px var(--s-6) 2px;overflow:hidden;isolation:isolate;
+  font:600 var(--fs-3)/1 var(--head);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;
+  color:var(--coal-900);background:linear-gradient(180deg,#ffb35c,var(--saffron) 45%,#f5831a);
+  clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));
+  transition:filter .15s ease,transform .18s var(--out-4);
+}
+.btn::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:34%;z-index:-1;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,246,224,.85),transparent);opacity:0}
+.btn svg{width:22px;height:22px;margin-top:-4px;transition:transform .24s var(--out-4)}
+.btn:active{transform:scale(.97)}
+.btn--line{color:var(--ivory);background:linear-gradient(180deg,rgba(201,164,92,.28),rgba(201,164,92,.12)),var(--coal-700);box-shadow:inset 0 0 0 1px rgba(201,164,92,.7)}
+.link{font:600 var(--fs-2)/1 var(--head);text-transform:uppercase;letter-spacing:.04em;display:inline-flex;align-items:center;min-height:44px;padding-top:4px;color:var(--ivory);text-decoration:underline;text-decoration-color:var(--saffron);text-decoration-thickness:2px;text-underline-offset:6px;transition:color .15s ease}
+@media (hover:hover){
+  .btn:hover{filter:brightness(1.08)}
+  .btn:hover svg{transform:translateX(5px)}
+  .motion .btn:hover::after{animation:shine .7s var(--out-4)}
+  .link:hover{color:var(--saffron)}
+}
+@keyframes shine{0%{left:-40%;opacity:1}100%{left:120%;opacity:1}}
+
+/* --------------------------------------------------------------------- nav */
+.nav{position:fixed;z-index:40;top:var(--s-3);left:var(--s-3);right:var(--s-3);max-width:1240px;margin-inline:auto;--cut:16px;transition:transform .5s var(--out),opacity .4s ease}
+.nav__row{display:flex;align-items:center;gap:var(--s-5);min-height:56px;padding:0 var(--s-5) 0 var(--s-4)}
+.brand{display:flex;align-items:center;gap:var(--s-2);min-height:44px;text-decoration:none;font:700 var(--fs-3)/1 var(--head);text-transform:uppercase;letter-spacing:.04em}
+.brand svg{width:26px;height:30px;flex:none}
+.brand span{padding-top:5px}
+.nav__links{display:flex;gap:var(--s-5);margin-left:auto}
+.nav__links a{position:relative;display:flex;align-items:center;min-height:44px;padding-top:4px;font:500 var(--fs-2)/1 var(--head);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--ivory);transition:color .15s ease}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:var(--saffron);transform:scaleX(0) skewX(-30deg);transform-origin:left;transition:transform .24s var(--out-4)}
+.nav__links a[aria-current]{color:var(--saffron)}
+.nav__links a[aria-current]::after{transform:scaleX(1) skewX(-30deg)}
+@media (hover:hover){.nav__links a:hover{color:var(--saffron)}.nav__links a:hover::after{transform:scaleX(1) skewX(-30deg)}}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;color:var(--ivory);flex:none;transition:color .15s ease}
+.icon-btn svg{width:22px;height:22px}
+.icon-btn[aria-pressed="true"]{color:var(--saffron)}
+.icon-btn[aria-pressed="false"] .waves{display:none}
+.icon-btn[aria-pressed="true"] .mute{display:none}
+.meter{display:flex;align-items:center;gap:var(--s-3);padding:0 var(--s-5) 10px var(--s-4)}
+.meter__cells{display:flex;gap:4px;flex:1}
+.meter__cells i{position:relative;flex:1;height:7px;transform:skewX(-30deg);background:rgba(245,236,221,.16);overflow:hidden}
+.meter__cells i::before{content:"";position:absolute;inset:0;transform:scaleX(var(--p,0));transform-origin:left;background:linear-gradient(90deg,var(--saffron-deep),var(--saffron))}
+.meter__cells i.done::before{transform:none;background:linear-gradient(90deg,var(--saffron),var(--gold-hi))}
+.motion .meter__cells i.done{animation:cell .7s var(--out)}
+@keyframes cell{0%{box-shadow:0 0 0 0 #fff;filter:brightness(3.2);transform:skewX(-30deg) scaleY(2.4)}100%{filter:none;transform:skewX(-30deg)}}
+.meter__txt{font:500 var(--fs-1)/1 var(--head);letter-spacing:.05em;font-variant-numeric:tabular-nums;color:var(--gold-hi);padding-top:3px;min-width:2.4em;text-align:right}
+.intro-on .nav{transform:translateY(-140%);opacity:0}
+
+/* ------------------------------------------------------------ saga (base) */
+.saga{position:relative}
+.stage{position:relative}
+#world{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;display:grid;align-content:end;min-height:100vh;min-height:100svh;padding:140px var(--gutter) var(--s-8);overflow:hidden}
+.hero__img{position:absolute;z-index:-1;right:2%;bottom:0;height:min(88%,900px);width:auto;max-width:none;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.gl .hero__img{opacity:0}
+.hero__txt{position:relative;max-width:40rem}
+.hero__mr{font:600 var(--fs-4)/1.2 var(--head);color:var(--gold-hi);margin-bottom:var(--s-2)}
+h1 .l1,h1 .l3{display:block;font-size:var(--fs-5)}
+h1 .l1{letter-spacing:.06em;font-weight:600}
+h1 .l2{display:block;font-size:var(--fs-7);line-height:.78;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+h1 .l3{color:var(--saffron);font-weight:600;margin-top:var(--s-3);line-height:.95;text-transform:none}
+h1 .ln{display:block;overflow:hidden;padding-top:.08em}
+h1 .ln>span{display:block}
+.hero__sub{max-width:33rem;margin-top:var(--s-4);color:var(--ivory);text-shadow:0 1px 14px #000}
+.hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-5);margin-top:var(--s-5)}
+
+.chapters{position:relative}
+.snap{display:none}
+.card{--cut:26px;max-width:31rem;padding:var(--s-5) var(--s-6) var(--s-6)}
+.card__meta{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4);font:500 var(--fs-2)/1.1 var(--head);letter-spacing:.05em;color:var(--gold-hi);text-transform:uppercase}
+.card__meta b{font-weight:600;color:var(--saffron)}
+.card h3{font-size:var(--fs-5);margin:var(--s-2) 0 var(--s-3)}
+.card__line{height:3px;width:100%;margin-bottom:var(--s-4);background:linear-gradient(90deg,var(--saffron),var(--gold) 45%,transparent);clip-path:polygon(0 0,100% 50%,0 100%)}
+.card__txt{color:var(--ivory)}
+/* layout without scroll effects (reduced motion, no WebGL, no JS) */
+html:not(.motion) .stage{padding-bottom:var(--s-9)}
+html:not(.motion) #world,html:not(.motion) .year,html:not(.motion) .rail,html:not(.motion) .hint{display:none}
+html:not(.motion) .chapters{display:grid;gap:var(--s-8);padding:var(--s-8) var(--gutter) 0;max-width:1240px;margin-inline:auto}
+html:not(.motion) .chap{position:relative;display:grid;align-items:end;min-height:min(620px,80vh);padding:var(--s-5);overflow:hidden;background:linear-gradient(160deg,#4a1d06,var(--coal-800) 60%);border:1px solid rgba(201,164,92,.3)}
+html:not(.motion) .snap{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html:not(.motion) .hero .snap{z-index:-1}
+
+/* ---------------------------------------------------------- saga (motion) */
+.motion .saga{height:1360vh;height:1360svh}
+.motion .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.motion .hero{position:absolute;inset:0;min-height:0;transition:visibility 0s .5s}
+.motion .hero__txt{transition:transform .6s var(--out-4),opacity .3s ease}
+.motion .hero.off{visibility:hidden;pointer-events:none}
+.motion .hero.off .hero__txt{transform:translate(-70px,30px) skewX(-6deg);opacity:0}
+.motion .hero:not(.off){transition:none}
+.motion .chapters{position:absolute;inset:0;pointer-events:none}
+.motion .card{
+  position:absolute;left:var(--gutter);bottom:clamp(1.25rem,6vh,4rem);width:min(31rem,calc(100% - 2*var(--gutter)));
+  opacity:0;transform:translate3d(-46px,0,0);
+  clip-path:polygon(0 0,0 0,0 var(--cut),0 100%,0 100%,0 calc(100% - var(--cut)));
+  transition:opacity .16s ease,clip-path .22s var(--out-4),transform .22s var(--out-4);
+}
+.motion .chap.on .card{
+  opacity:1;transform:none;pointer-events:auto;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+  transition:opacity .2s ease .42s,clip-path .8s var(--out) .42s,transform .8s var(--out) .42s;
+}
+.motion .card__line{transform:scaleX(0);transform-origin:left}
+.motion .chap.on .card__line{transform:none;transition:transform .7s var(--out) .7s}
+.motion .w{opacity:var(--o,.28)}
+.year{position:absolute;left:calc(var(--gutter) - .04em);top:max(112px,14vh);display:flex;align-items:flex-start;font:700 clamp(6rem,17vw,15rem)/.82 var(--head);color:var(--ivory);height:.82em;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.year.on{opacity:1;transition:opacity .3s ease .25s}
+.year i{display:block;font-style:normal;width:.47em;text-align:center;transition:transform 1s var(--inout)}
+.year i:nth-child(2){transition-delay:.05s}.year i:nth-child(3){transition-delay:.1s}.year i:nth-child(4){transition-delay:.15s}
+.year i b{display:block;height:.82em;font-weight:700;line-height:.95}
+.rail{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);display:grid;gap:2px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.rail.on{opacity:1;visibility:visible;transition:opacity .3s ease}
+.rail a{display:grid;place-items:center;width:44px;height:40px;text-decoration:none}
+.rail a::before{content:"";width:11px;height:11px;transform:rotate(45deg);border:2px solid var(--ivory);background:rgba(11,9,8,.5);box-shadow:0 0 0 2px rgba(11,9,8,.6);transition:transform .24s var(--out-4),background-color .15s ease,border-color .15s ease}
+.rail a.done::before{background:var(--gold);border-color:var(--gold)}
+.rail a[aria-current]::before{background:var(--saffron);border-color:var(--saffron);transform:rotate(45deg) scale(1.55)}
+@media (hover:hover){.rail a:hover::before{border-color:var(--saffron);transform:rotate(45deg) scale(1.35)}}
+.hint{position:absolute;right:var(--gutter);bottom:var(--s-6);display:flex;align-items:center;gap:var(--s-3);font:500 var(--fs-2)/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--ivory);transition:opacity .3s ease;text-shadow:0 0 12px #000}
+.hint::after{content:"";width:2px;height:46px;background:linear-gradient(var(--saffron),transparent);transform-origin:top;animation:drip 1.9s var(--inout) infinite}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.hint.off{opacity:0}
+/* hero text arrival */
+.motion .pre .ln>span{transform:translateY(112%)}
+.motion .pre :is(.hero__mr,.hero__sub,.hero__cta){opacity:0;transform:translateY(26px)}
+.motion .hero__txt .ln>span{transition:transform 1s var(--out)}
+.motion .hero__txt .ln:nth-of-type(2)>span{transition-delay:.07s}
+.motion .hero__txt .ln:nth-of-type(3)>span{transition-delay:.14s}
+.motion .hero__txt .ln:nth-of-type(4)>span{transition-delay:.21s}
+.motion .hero__txt :is(.hero__mr,.hero__sub,.hero__cta){transition:opacity .6s ease .3s,transform .9s var(--out) .3s}
+
+/* ---------------------------------------------------------------- sections */
+.sec{overflow-x:clip;position:relative;padding:var(--s-10) var(--gutter) var(--s-9);background:var(--coal-900)}
+.sec__in{max-width:1240px;margin-inline:auto}
+.sec h2{font-size:var(--fs-6)}
+.sec__lead{max-width:38rem;margin-top:var(--s-3);color:var(--ivory-dim)}
+.slant{clip-path:polygon(0 0,100% 6vw,100% 100%,0 100%);margin-top:-6vw;padding-top:calc(var(--s-9) + 6vw)}
+.slant::before{content:"";position:absolute;left:-1%;top:0;width:102%;height:3px;transform-origin:left;transform:rotate(var(--ang,3.4deg));background:linear-gradient(90deg,var(--saffron),var(--gold-hi) 55%,var(--gold))}
+
+/* --- timeline + map */
+.tl{background:linear-gradient(180deg,#17110c,var(--coal-900) 70%)}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 23rem;gap:var(--s-5);margin-top:var(--s-5);align-items:stretch;height:clamp(400px,50vh,620px)}
+.map{position:relative;height:100%;background:#120d09;border:1px solid rgba(201,164,92,.4);overflow:hidden}
+.map canvas,.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map__lbl{position:absolute;font:500 var(--fs-2)/1 var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);pointer-events:none;white-space:nowrap}
+.route-bg{fill:none;stroke:rgba(245,236,221,.3);stroke-width:1.5;stroke-dasharray:3 6;vector-effect:non-scaling-stroke}
+.route{fill:none;stroke:var(--saffron);stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(255,153,51,.8))}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center}
+.pin::before{content:"";width:14px;height:14px;transform:rotate(45deg);background:var(--coal-900);border:2px solid var(--gold);transition:transform .24s var(--out-4),background-color .15s ease,border-color .15s ease}
+.pin.lit::before{background:var(--gold);}
+.pin[aria-pressed="true"]::before{background:var(--saffron);border-color:var(--ivory);transform:rotate(45deg) scale(1.4)}
+.pin::after{content:"";position:absolute;inset:8px;border:2px solid var(--saffron);transform:rotate(45deg);opacity:0}
+.motion .pin[aria-pressed="true"]::after{animation:ping 1.8s var(--out) infinite}
+@keyframes ping{0%{transform:rotate(45deg) scale(.5);opacity:1}100%{transform:rotate(45deg) scale(1.7);opacity:0}}
+.pin span{position:absolute;left:34px;top:50%;transform:translateY(-50%);font:600 var(--fs-2)/1 var(--head);letter-spacing:.03em;padding:5px 8px 1px;background:rgba(11,9,8,.82);color:var(--ivory);white-space:nowrap;pointer-events:none;transition:background-color .15s ease,color .15s ease}
+.pin.l span{left:auto;right:34px}
+.pin[aria-pressed="true"] span{background:var(--saffron);color:var(--coal-900)}
+@media (hover:hover){.pin:hover::before{transform:rotate(45deg) scale(1.3);border-color:var(--saffron)}.pin:hover span{color:var(--saffron)}.pin[aria-pressed="true"]:hover span{color:var(--coal-900)}}
+.fort{display:flex;flex-direction:column;justify-content:flex-end;--cut:26px;padding:var(--s-5) var(--s-5) var(--s-6)}
+.fort__year{font:700 var(--fs-6)/.8 var(--head);color:var(--saffron);font-variant-numeric:tabular-nums}
+.fort h3{font-size:var(--fs-5);margin:var(--s-3) 0 var(--s-2)}
+.fort__place{font:500 var(--fs-2)/1.1 var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:var(--s-3)}
+.fort .link{margin-top:var(--s-4);align-self:flex-start}
+.motion .fort.swap>*{animation:swap .5s var(--out) both}
+.motion .fort.swap>:nth-child(2){animation-delay:.04s}.motion .fort.swap>:nth-child(3){animation-delay:.08s}.motion .fort.swap>:nth-child(4){animation-delay:.12s}
+@keyframes swap{0%{opacity:0;transform:translateX(26px)}100%{opacity:1;transform:none}}
+.scrub{position:relative;margin-top:var(--s-5);padding:0 22px}
+.scrub__track{position:relative;height:56px}
+.scrub__blade{position:absolute;left:-22px;right:-22px;top:25px;height:7px;background:linear-gradient(180deg,#6b5a3a,#2a231e);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+.scrub__blade::before{content:"";position:absolute;inset:0;transform:scaleX(var(--f,0));transform-origin:left;background:linear-gradient(180deg,#ffd9a0,var(--saffron) 50%,var(--saffron-deep))}
+.scrub__knob{position:absolute;left:calc(var(--f,0)*100%);top:28px;width:0;height:0;pointer-events:none}
+.scrub__knob svg{position:absolute;left:-19px;top:-26px;width:38px;height:52px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));transition:transform .18s var(--out-4)}
+.scrub input{position:absolute;inset:0 -22px;width:calc(100% + 44px);height:56px;margin:0;opacity:0;cursor:grab;touch-action:pan-y}
+.scrub input:active{cursor:grabbing}
+.scrub input:active~.scrub__knob svg{transform:scale(1.12)}
+.scrub input:focus-visible~.scrub__knob svg{outline:3px solid var(--gold-hi);outline-offset:4px}
+.scrub__ticks{position:relative;height:44px}
+.scrub__ticks button{position:absolute;left:calc(var(--x)*100%);width:48px;height:44px;margin-left:-24px;font:600 var(--fs-3)/1 var(--head);font-variant-numeric:tabular-nums;color:var(--ivory-dim);transition:color .15s ease}
+.scrub__ticks button[aria-current]{color:var(--saffron)}
+@media (hover:hover){.scrub__ticks button:hover{color:var(--ivory)}}
+
+/* --- legacy */
+.leg{background:radial-gradient(90% 70% at 22% 55%,#33180a 0,transparent 70%),var(--coal-800)}
+.leg__grid{display:grid;grid-template-columns:minmax(0,31rem) minmax(0,1fr);gap:var(--s-8);align-items:center;margin-top:var(--s-7)}
+.seal{position:relative;width:min(100%,31rem);aspect-ratio:1;margin-inline:auto}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.seal .edge{fill:none;stroke:rgba(201,164,92,.28);stroke-width:5;transition:stroke .4s ease}
+.seal .edge.on{stroke:var(--gold)}
+.seal .edge.sel{stroke:var(--saffron);filter:drop-shadow(0 0 9px rgba(255,153,51,.9))}
+.seal .inner{fill:rgba(255,153,51,.05);stroke:rgba(201,164,92,.5);stroke-width:1.5}
+.seal .spoke{stroke:rgba(201,164,92,.25);stroke-width:1.5}
+.seal .blade{fill:url(#bladeG);transform-origin:250px 250px;transition:transform .6s var(--out)}
+.seat{position:absolute;width:82px;height:54px;margin:-27px 0 0 -41px;display:grid;place-items:center;font:600 var(--fs-2)/1 var(--head);padding-top:4px;letter-spacing:.02em;color:var(--ivory);background:var(--coal-700);box-shadow:inset 0 0 0 1px rgba(201,164,92,.65);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);transition:background-color .15s ease,color .15s ease,transform .18s var(--out-4)}
+.seat[aria-pressed="true"]{background:var(--saffron);color:var(--coal-900)}
+.seat:active{transform:scale(.95)}
+.seat:focus-visible{outline-offset:-5px;outline-color:var(--ivory)}
+@media (hover:hover){.seat:hover{background:var(--coal-600)}.seat[aria-pressed="true"]:hover{background:#ffb060}}
+.seal__mid{position:absolute;inset:29%;display:grid;place-content:center;text-align:center;pointer-events:none}
+.seal__mid b{font:700 var(--fs-4)/.95 var(--head);color:var(--ivory);text-transform:uppercase}
+.seal__mid span{display:block;font-size:var(--fs-1);line-height:1.35;color:var(--ivory-dim);margin-top:var(--s-2)}
+.vows li{padding:var(--s-5) 0;border-top:1px solid rgba(201,164,92,.35)}
+.vows li:last-child{border-bottom:1px solid rgba(201,164,92,.35)}
+.vows h3{font-size:var(--fs-4);color:var(--saffron);margin-bottom:var(--s-2)}
+
+/* --- ending */
+.end{min-height:100vh;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#120c08,#3a1705 64%,#1a0c05)}
+.end__sun{position:absolute;z-index:-2;right:min(-8rem,calc(14rem - 23rem));top:50%;width:46rem;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:linear-gradient(180deg,#ffb45e,var(--saffron) 35%,#c8480a 85%);box-shadow:0 0 140px rgba(255,138,31,.45)}
+.end__img{position:absolute;z-index:-1;right:-2px;bottom:0;height:min(88%,60rem);width:auto;-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}
+.end__in{position:relative;width:100%;max-width:1240px;margin-inline:auto}
+.end__q{max-width:35rem;--cut:30px;padding:var(--s-6) var(--s-6) var(--s-7)}
+.end__q h2{font-size:var(--fs-5)}
+.end__q blockquote{margin:var(--s-4) 0 var(--s-5)}
+.end__q blockquote p[lang]{font:600 var(--fs-4)/1.3 var(--head);color:var(--gold-hi);margin-bottom:var(--s-3)}
+.end__q cite{display:block;font-style:normal;font-size:var(--fs-1);color:var(--ivory-dim);margin-top:var(--s-3)}
+
+footer{position:relative;background:var(--coal-900);padding:var(--s-8) var(--gutter) var(--s-6);border-top:3px solid var(--saffron)}
+.foot{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;gap:var(--s-7) var(--s-8)}
+.foot h2{font-size:var(--fs-5);margin-bottom:var(--s-3)}
+.foot p{max-width:31rem;color:var(--ivory-dim)}
+.foot ul{display:grid}
+.foot__end{grid-column:1/-1;border-top:1px solid rgba(201,164,92,.35);padding-top:var(--s-5);font-size:var(--fs-0);color:var(--ivory-dim)}
+.foot__end p{max-width:none}
+
+/* --- share */
+dialog{border:0;color:var(--ivory);padding:var(--s-6);width:min(27rem,calc(100vw - 2rem));--cut:26px;margin:auto}
+dialog::backdrop{background:rgba(11,9,8,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{position:fixed}
+.motion dialog[open]{animation:pop .24s var(--out-4)}
+@keyframes pop{0%{opacity:0;transform:scale(.95)}100%{opacity:1;transform:none}}
+dialog h2{font-size:var(--fs-5);margin-bottom:var(--s-4);padding-right:56px}
+dialog .x{position:absolute;top:var(--s-5);right:var(--s-6)}
+.share{display:grid;gap:var(--s-3)}
+.share .btn{width:100%}
+.share__msg{min-height:1.6em;margin-top:var(--s-3);color:var(--gold-hi)}
+
+/* -------------------------------------------------- intro + effect overlays */
+#intro{position:fixed;inset:0;z-index:70;display:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro-on #intro{display:block}
+.intro-on,.intro-on body{overflow:hidden}
+#intro.cover{background:#000}
+.intro__btns{position:absolute;right:var(--s-5);bottom:calc(var(--s-5) + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--s-3);transition:opacity .2s ease}
+.intro__btns button{min-height:44px;padding:6px var(--s-4) 2px;font:500 var(--fs-2)/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--ivory);background:rgba(11,9,8,.72);border:1px solid rgba(201,164,92,.6)}
+.intro__btns #withSound{background:var(--saffron);border-color:var(--saffron);color:var(--coal-900)}
+.intro__btns #withSound.playing{background:rgba(11,9,8,.72);border-color:rgba(201,164,92,.6);color:var(--ivory)}
+#intro.burn .intro__btns{opacity:0}
+#fx{position:fixed;inset:0;z-index:60;width:100%;height:100%;pointer-events:none}
+.wipe{position:fixed;z-index:65;inset:-4% -30%;pointer-events:none;visibility:hidden;transform:translateX(-135%) skewX(-14deg);
+  background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 60px,rgba(120,40,0,.14) 150px,rgba(255,255,255,.05) 240px),linear-gradient(180deg,#ffa647,var(--saffron) 40%,#d95f0c);border-inline:7px solid var(--gold-hi);box-shadow:0 0 80px rgba(0,0,0,.6)}
+.wipe.in{visibility:visible;transform:translateX(0) skewX(-14deg);transition:transform .44s cubic-bezier(.65,0,.2,1)}
+.wipe.out{visibility:visible;transform:translateX(135%) skewX(-14deg);transition:transform .52s cubic-bezier(.65,0,.2,1)}
+
+/* -------------------------------------------------------------- responsive */
+@media (max-width:980px){
+  .atlas{grid-template-columns:minmax(0,1fr);height:auto}
+  .map{height:auto;aspect-ratio:10/7}
+  .leg__grid{grid-template-columns:minmax(0,1fr);gap:var(--s-7)}
+  .rail{display:none}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>:first-child{grid-column:1/-1}
+}
+@media (max-width:720px){
+  body{font-size:var(--fs-1)}
+  .nav__row{gap:var(--s-2);padding:0 var(--s-2) 0 var(--s-3);min-height:52px}
+  .brand span{display:none}
+  .nav__links{flex:1;justify-content:space-between;gap:var(--s-1);padding-inline:var(--s-3) var(--s-1)}
+  .meter{padding:0 var(--s-5) 8px var(--s-3)}
+  .hero{padding-bottom:var(--s-6)}
+  .hero::before{content:"";position:absolute;inset:34% 0 0;background:linear-gradient(transparent,rgba(11,9,8,.86) 30%,#0b0908 70%);pointer-events:none}
+  .hint{display:none}
+  .hero h1 .l1{font-size:var(--fs-4)}
+  .hero h1 .l2{font-size:clamp(4rem,19.5vw,6rem)}
+  .hero h1 .l3{font-size:var(--fs-4);margin-top:var(--s-2)}
+  .hero__mr{margin-bottom:0;font-size:var(--fs-3)}
+  .hero__sub{margin-top:var(--s-3)}
+  .hero__cta{flex-wrap:nowrap}
+  .hero__cta .btn{font-size:var(--fs-2);padding-inline:var(--s-5);white-space:nowrap}
+  .hero__cta .link{white-space:nowrap}
+  .year{font-size:4.5rem;top:106px}
+  .nav__links a{font-size:var(--fs-1)}
+  .card{padding:var(--s-4) var(--s-5) var(--s-5);--cut:20px}
+  .card h3{margin:var(--s-1) 0 var(--s-2)}
+  .card__line{margin-bottom:var(--s-3)}
+  .sec{padding-block:var(--s-9) var(--s-8)}
+  .map{aspect-ratio:1/1.06}
+  .pin span{font-size:var(--fs-1);left:30px;padding:4px 6px 0}
+  .pin.l span{right:30px}
+  .map__lbl{font-size:var(--fs-0)}
+  .scrub__ticks button{width:44px;margin-left:-22px;font-size:var(--fs-2)}
+  .seat{width:64px;height:46px;margin:-23px 0 0 -32px;font-size:var(--fs-1)}
+  .seal__mid{inset:25%}
+  .seal__mid span{font-size:var(--fs-0)}
+  .end{padding-top:104vw}
+  .end__sun{top:34vw;right:-12vw;transform:none;width:92vw}
+  .end__img{top:30vw;bottom:auto;height:auto;width:74vw}
+  .end__q{padding:var(--s-5) var(--s-5) var(--s-6)}
+}
+@media (max-height:620px) and (min-width:721px){.motion .card__txt{font-size:var(--fs-1)}.year{font-size:7rem}}
+@media (prefers-reduced-motion:reduce){#intro{display:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+<noscript><style>#intro{display:none!important}html,body{overflow:visible!important}.nav{transform:none!important;opacity:1!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#chapter-1">Skip to the story</a>
+
+<nav class="nav glass" aria-label="Main">
+  <div class="nav__row">
+    <a class="brand" href="#top" aria-label="Bhagva, back to top">
+      <svg viewBox="0 0 26 30" aria-hidden="true"><path d="M4 1v28" stroke="#c9a45c" stroke-width="2.5"/><path d="M5 3l20 3-8 5 8 5-20 3z" fill="#ff9933"/></svg>
+      <span>Bhagva</span>
+    </a>
+    <div class="nav__links">
+      <a href="#story">Story</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#legacy">Legacy</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="icon-btn" id="sound" type="button" aria-pressed="false" aria-label="Sound">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="waves" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="mute" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
+    </button>
+  </div>
+  <div class="meter">
+    <div class="meter__cells" id="meter" role="progressbar" aria-label="Chapters completed" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="meter__txt" id="meterTxt" aria-hidden="true">0/8</span>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="saga" id="top">
+    <div class="stage" id="stage">
+      <canvas id="world" aria-hidden="true"></canvas>
+
+      <header class="hero" id="hero">
+        <canvas class="snap" data-scene="0" aria-hidden="true"></canvas>
+        <img class="hero__img" id="imgPortrait" src="%%portrait.webp%%" width="1104" height="1220" alt="Portrait of Chhatrapati Shivaji Maharaj in a red and gold turban, looking into the distance">
+        <div class="hero__txt" id="heroTxt">
+          <p class="hero__mr" lang="mr">छत्रपती शिवाजी महाराज</p>
+          <h1>
+            <span class="ln"><span class="l1">Chhatrapati</span></span>
+            <span class="ln"><span class="l2">Shivaji</span></span>
+            <span class="ln"><span class="l2">Maharaj</span></span>
+            <span class="ln"><span class="l3">The man who built a Swarajya</span></span>
+          </h1>
+          <p class="hero__sub">For anyone who wants the real story. See how a boy born in a hill fort built a kingdom that ruled itself, and why people still look up to him.</p>
+          <div class="hero__cta">
+            <a class="btn" href="#chapter-1" id="begin">Begin the Story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+            <button class="link replay" type="button">Replay intro</button>
+          </div>
+        </div>
+      </header>
+      <p class="hint" id="hint" aria-hidden="true">Scroll to play</p>
+
+      <section class="chapters" id="story" aria-labelledby="storyH">
+        <h2 class="sr" id="storyH">The story in eight chapters</h2>
+        <article class="chap" id="chapter-1"><canvas class="snap" data-scene="1" aria-hidden="true"></canvas><div class="card glass">
+          <p class="card__meta"><b>Chapter 1</b><span>1630</span><span>Shivneri Fort</span></p>
+          <h3 tabindex="-1">Born in a fort</h3><div class="card__line"></div>
+          <p class="card__txt">Shivaji was born in 1630 at Shivneri Fort. He grew up in Pune, raised by his mother, Jijabai. Her values shaped the ruler he would become.</p>
+        </div></article>
+        <article class="chap" id="chapter-2"><canvas class="snap" data-scene="2" aria-hidden="true"></canvas><div class="card glass">
+          <p class="card__meta"><b>Chapter 2</b><span>About 1646</span><span>Torna Fort</span></p>
+          <h3 tabindex="-1">The first fort</h3><div class="card__line"></div>
+          <p class="card__txt">Still a teenager, he took Torna Fort. It was an early, bold step toward Swarajya, which means self-rule. More forts followed, and more people joined him.</p>
+        </div></article>
+        <article class="chap" id="chapter-3"><canvas class="snap" data-scene="3" aria-hidden="true"></canvas><div class="card glass">
+          <p class="card__meta"><b>Chapter 3</b><span>1659</span><span>Pratapgad</span></p>
+          <h3 tabindex="-1">Face to face with Afzal Khan</h3><div class="card__line"></div>
+          <p class="card__txt">The Bijapur general Afzal Khan marched out to stop him. They met below Pratapgad on 10 November 1659. Shivaji won, and the whole Deccan learned his name.</p>
+        </div></article>
+        <article class="chap" id="chapter-4"><canvas class="snap" data-scene="4" aria-hidden="true"></canvas><div class="card glass">
+          <p class="card__meta"><b>Chapter 4</b><span>1666</span><span>Agra</span></p>
+          <h3 tabindex="-1">The great escape</h3><div class="card__line"></div>
+          <p class="card__txt">In Agra, at the court of the Mughal emperor Aurangzeb, Shivaji was put under guard. In August 1666 he slipped away. The popular story says he hid in baskets of sweets.</p>
+        </div></article>
+        <article class="chap" id="chapter-5"><canvas class="snap" data-scene="5" aria-hidden="true"></canvas><div class="card glass">
+          <p class="card__meta"><b>Chapter 5</b><span>1670</span><span>Sinhagad</span></p>
+          <h3 tabindex="-1">The lion’s fort</h3><div class="card__line"></div>
+          <p class="card__txt">Tanaji Malusare led a night attack on this fort in February 1670. His men climbed the cliff and won, but Tanaji died in the fight. Sinhagad means Lion Fort.</p>
+        </div></article>
+        <article class="chap" id="chapter-6"><canvas class="snap" data-scene="6" aria-hidden="true"></canvas><div class="card glass">
+          <p class="card__meta"><b>Chapter 6</b><span>1664</span><span>Sindhudurg</span></p>
+          <h3 tabindex="-1">Power at sea</h3><div class="card__line"></div>
+          <p class="card__txt">Step back to 1664. Shivaji knew that holding the land was not enough. He built Sindhudurg Fort on the Konkan coast and raised a navy to guard the sea.</p>
+        </div></article>
+        <article class="chap" id="chapter-7"><canvas class="snap" data-scene="7" aria-hidden="true"></canvas><div class="card glass">
+          <p class="card__meta"><b>Chapter 7</b><span>1674</span><span>Raigad</span></p>
+          <h3 tabindex="-1">Crowned Chhatrapati</h3><div class="card__line"></div>
+          <p class="card__txt">On 6 June 1674, at Raigad, Shivaji was crowned Chhatrapati. Swarajya was no longer just an idea. It was a kingdom with its own king.</p>
+        </div></article>
+        <article class="chap" id="chapter-8"><canvas class="snap" data-scene="8" aria-hidden="true"></canvas><div class="card glass">
+          <p class="card__meta"><b>Chapter 8</b><span>1680 and after</span><span>Legacy</span></p>
+          <h3 tabindex="-1">What he left behind</h3><div class="card__line"></div>
+          <p class="card__txt">He died at Raigad in 1680, but his work lived on. His council of eight, the Ashtapradhan, kept order. He treated ordinary people with respect, and later generations followed his example.</p>
+        </div></article>
+      </section>
+
+      <div class="year" id="year" aria-hidden="true"></div>
+      <nav class="rail" id="rail" aria-label="Chapters"></nav>
+    </div>
+  </div>
+
+  <section class="sec slant tl" id="timeline" aria-labelledby="tlH">
+    <div class="sec__in">
+      <h2 id="tlH" tabindex="-1">Follow the forts</h2>
+      <p class="sec__lead">Drag the sword through the years, or tap any marker on the map.</p>
+      <div class="atlas">
+        <div class="map" id="map" role="group" aria-label="Stylised map of the Deccan with seven places you can select">
+          <canvas id="mapC" aria-hidden="true"></canvas>
+          <svg viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path class="route-bg" id="routeBg"/><path class="route" id="route"/></svg>
+          <span class="map__lbl" style="left:3%;top:30%;writing-mode:vertical-rl" aria-hidden="true">Arabian Sea</span>
+          <span class="map__lbl" style="right:6%;bottom:18%" aria-hidden="true">Deccan</span>
+          <span class="map__lbl" style="left:3%;bottom:4%;letter-spacing:.04em;text-transform:none" aria-hidden="true">Not to scale</span>
+        </div>
+        <div class="fort glass" id="fort" aria-live="polite">
+          <p class="fort__year" id="fYear">1630</p>
+          <h3 id="fName">Shivneri Fort</h3>
+          <p class="fort__place" id="fPlace"></p>
+          <p id="fText"></p>
+          <a class="link" id="fLink" href="#chapter-1">Open chapter 1</a>
+        </div>
+      </div>
+      <div class="scrub" id="scrub">
+        <div class="scrub__track">
+          <div class="scrub__blade"></div>
+          <input id="range" type="range" min="0" max="6" step="0.001" value="0" aria-label="Timeline year">
+          <div class="scrub__knob" aria-hidden="true"><svg viewBox="0 0 38 52"><path d="M19 1l14 25-14 25L5 26z" fill="#13100e" stroke="#ecd397" stroke-width="2"/><path d="M19 10l8 16-8 16-8-16z" fill="#ff9933"/><path d="M19 10v32" stroke="#13100e" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="scrub__ticks" id="ticks"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec slant leg" id="legacy" aria-labelledby="lgH">
+    <div class="sec__in">
+      <h2 id="lgH" tabindex="-1">The council of eight</h2>
+      <p class="sec__lead">Shivaji Maharaj did not rule alone. Eight ministers, called the Ashtapradhan, each looked after one part of the kingdom. Pick a seat to meet them.</p>
+      <div class="leg__grid">
+        <div class="seal" id="seal">
+          <svg viewBox="0 0 500 500" aria-hidden="true"><defs><linearGradient id="bladeG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c9a45c" stop-opacity="0"/><stop offset="1" stop-color="#ffb45e"/></linearGradient></defs><g id="sealG"></g></svg>
+          <div class="seal__mid" aria-live="polite"><div><b id="mName">Peshwa</b><span id="mRole"></span></div></div>
+        </div>
+        <ul class="vows">
+          <li><h3>A fair system</h3><p>Power was split between eight offices, so no single minister controlled everything.</p></li>
+          <li><h3>Respect for ordinary people</h3><p>He told his soldiers not to take crops from farmers by force, and to leave women and places of worship unharmed.</p></li>
+          <li><h3>A lasting example</h3><p>Long after 1680, his idea of Swarajya kept inspiring people who wanted to rule themselves.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec slant end" id="ending" aria-labelledby="endH">
+    <div class="end__sun" aria-hidden="true"></div>
+    <img class="end__img" id="imgHorse" src="%%horse.webp%%" width="956" height="1563" alt="Shivaji Maharaj in white and gold, riding a dark horse">
+    <div class="end__in">
+      <div class="end__q glass">
+        <h2 id="endH">His seal still speaks</h2>
+        <!-- REPLACE: closing quote. This is the text of the royal seal; swap it for any quote you prefer. -->
+        <blockquote data-replace="closing-quote">
+          <p lang="sa">प्रतिपच्चंद्रलेखेव वर्धिष्णुर्विश्ववंदिता। शाहसूनोः शिवस्यैषा मुद्रा भद्राय राजते॥</p>
+          <p>“Growing like the new moon, honoured by the world, this seal of Shiva, son of Shahaji, shines for the good of all.”</p>
+          <cite>The royal seal (Rajmudra) of Shivaji Maharaj, in Sanskrit</cite>
+        </blockquote>
+        <button class="btn" id="share" type="button">Share this story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 13v7h16v-7M12 15V3M7 8l5-5 5 5"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="foot">
+    <div>
+      <h2 tabindex="-1" id="ctH">Contact</h2>
+      <p>Found a wrong date, or know a detail that belongs here? Tell us and we will check it.</p>
+      <a class="link" href="https://github.com/pratikcode7/Bhagva/issues" target="_blank" rel="noopener">Send a message on GitHub</a>
+    </div>
+    <ul aria-label="Page links">
+      <li><a class="link" href="#story">Story</a></li>
+      <li><a class="link" href="#timeline">Timeline</a></li>
+      <li><a class="link" href="#legacy">Legacy</a></li>
+    </ul>
+    <ul aria-label="More">
+      <li><a class="link" href="#top">Back to top</a></li>
+      <li><button class="link replay" type="button">Replay the intro</button></li>
+      <li><button class="link" type="button" id="share2">Share</button></li>
+    </ul>
+    <div class="foot__end">
+      <!-- REPLACE: confirm image permissions and credits before publishing. -->
+      <p data-replace="credits">Image credits, as marked on the originals: portrait, Instagram “X_ZAYNX”. Sword, “Gore Sport”. Music, as named in the file: “Swarajya Shouryagatha - Tales Of Bravery”. Dates follow the modern calendar as commonly given in Maharashtra.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="glass" id="shareDlg" aria-labelledby="shH">
+  <h2 id="shH">Share this story</h2>
+  <button class="icon-btn x" type="button" id="shareX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="share">
+    <button class="btn" type="button" id="copyBtn">Copy link</button>
+    <a class="btn btn--line" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn--line" id="shX" target="_blank" rel="noopener">X</a>
+    <a class="btn btn--line" id="shFb" target="_blank" rel="noopener">Facebook</a>
+    <button class="btn btn--line" type="button" id="shMore" hidden>More options</button>
+  </div>
+  <p class="share__msg" id="shareMsg" role="status"></p>
+</dialog>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="intro" class="cover">
+  <canvas id="introC" aria-hidden="true"></canvas>
+  <img id="imgDark" src="%%dark.webp%%" alt="" hidden>
+  <img id="imgSword" src="%%sword.webp%%" alt="" hidden>
+  <div class="intro__btns"><button id="withSound" type="button" hidden>Play with sound</button><button id="skip" type="button">Skip intro</button></div>
+  <audio id="music" src="%%intro.mp3%%" preload="auto"></audio>
+</div>
+
+<!--INCLUDE:script-->
+</body>
+</html>
